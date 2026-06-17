@@ -1,0 +1,99 @@
+:root, [data-theme="dark"] {
+  /* تم پیش‌فرض: تاریک حرفه‌ای (Obsidian-inspired) */
+  --bg-primary: #0f0f10;
+  --bg-secondary: #1a1a1f;
+  --bg-tertiary: #242428;
+  --bg-elevated: #2d2d35;
+  --border-subtle: #2e2e38;
+  --border-default: #3d3d4a;
+  --accent-primary: #6c63ff;
+  --accent-secondary: #a78bfa;
+  --accent-glow: rgba(108, 99, 255, 0.15);
+  --text-primary: #f0f0f5;
+  --text-secondary: #a0a0b0;
+  --text-muted: #606070;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+}
+
+[data-theme="light"] {
+  /* تم روشن مینیمال */
+  --bg-primary: #fafafa;
+  --bg-secondary: #f4f4f5;
+  --bg-tertiary: #e4e4e7;
+  --bg-elevated: #ffffff;
+  --border-subtle: #e4e4e7;
+  --border-default: #d4d4d8;
+  --accent-primary: #6c63ff;
+  --accent-secondary: #8b5cf6;
+  --accent-glow: rgba(108, 99, 255, 0.15);
+  --text-primary: #18181b;
+  --text-secondary: #71717a;
+  --text-muted: #a1a1aa;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+}
+
+[data-theme="green"] {
+  /* تم سبز طبیعت */
+  --bg-primary: #f0fdf4;
+  --bg-secondary: #dcfce7;
+  --bg-tertiary: #bbf7d0;
+  --bg-elevated: #ffffff;
+  --border-subtle: #bbf7d0;
+  --border-default: #86efac;
+  --accent-primary: #16a34a;
+  --accent-secondary: #22c55e;
+  --accent-glow: rgba(22, 163, 74, 0.15);
+  --text-primary: #14532d;
+  --text-secondary: #166534;
+  --text-muted: #15803d;
+  --success: #15803d;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+}
+
+[data-theme="blue"] {
+  /* تم آبی اقیانوس */
+  --bg-primary: #eff6ff;
+  --bg-secondary: #dbeafe;
+  --bg-tertiary: #bfdbfe;
+  --bg-elevated: #ffffff;
+  --border-subtle: #bfdbfe;
+  --border-default: #93c5fd;
+  --accent-primary: #2563eb;
+  --accent-secondary: #3b82f6;
+  --accent-glow: rgba(37, 99, 235, 0.15);
+  --text-primary: #1e3a8a;
+  --text-secondary: #1e40af;
+  --text-muted: #1d4ed8;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #3b82f6;
+}
+
+[data-theme="sunset"] {
+  /* تم گرم غروب */
+  --bg-primary: #fff7ed;
+  --bg-secondary: #ffedd5;
+  --bg-tertiary: #fed7aa;
+  --bg-elevated: #ffffff;
+  --border-subtle: #fed7aa;
+  --border-default: #fdba74;
+  --accent-primary: #ea580c;
+  --accent-secondary: #f97316;
+  --accent-glow: rgba(234, 88, 12, 0.15);
+  --text-primary: #7c2d12;
+  --text-secondary: #9a3412;
+  --text-muted: #c2410c;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+}
