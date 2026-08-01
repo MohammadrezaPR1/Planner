@@ -141,7 +141,7 @@ export default function HabitsList() {
               type="text" 
               value={habitName}
               onChange={(e) => setHabitName(e.target.value)}
-              className="bg-bg-secondary border border-border-subtle rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-accent-primary"
+              className="bg-bg-secondary border border-border-subtle rounded-lg px-3 md:px-4 py-2 text-xs md:text-sm placeholder:text-[11px] md:placeholder:text-sm focus:outline-none focus:border-accent-primary"
               placeholder="مثلا: مطالعه روزانه..." 
             />
           </div>

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
+import { db } from '../db/database';
+import { useAuthStore } from './authStore';
 import { JournalEntry } from '../types';
-import { api } from './api';
 
 interface JournalState {
   entries: JournalEntry[];
@@ -18,24 +19,30 @@ export const useJournalStore = create<JournalState>((set, get) => ({
   error: null,
 
   loadEntries: async () => {
+    const user = useAuthStore.getState().user;
+    if (!user) return;
+
     set({ isLoading: true, error: null });
     try {
-      const entries = await api.get('/journal');
-      // Convert date strings to Date objects
-      const parsedEntries = entries.map((e: any) => ({
-        ...e,
-        date: new Date(e.date)
-      }));
-      set({ entries: parsedEntries, isLoading: false });
+      const entries = await db.journal.where('userId').equals(user.id).toArray();
+      set({ entries: entries.sort((a, b) => b.date.getTime() - a.date.getTime()), isLoading: false });
     } catch (err) {
       set({ error: 'Failed to load journal entries', isLoading: false });
     }
   },
 
   addEntry: async (entryData) => {
+    const user = useAuthStore.getState().user;
+    if (!user) return;
+
     try {
-      const newEntry = await api.post('/journal', entryData);
-      newEntry.date = new Date(newEntry.date);
+      const newEntry: JournalEntry = {
+        ...entryData,
+        id: crypto.randomUUID(),
+        userId: user.id,
+        createdAt: new Date()
+      };
+      await db.journal.add(newEntry);
       set({ entries: [newEntry, ...get().entries].sort((a, b) => b.date.getTime() - a.date.getTime()) });
     } catch (err) {
       set({ error: 'Failed to add journal entry' });
@@ -44,10 +51,11 @@ export const useJournalStore = create<JournalState>((set, get) => ({
 
   updateEntry: async (id, updates) => {
     try {
-      const updated = await api.put(`/journal/${id}`, updates);
-      if(updated.date) updated.date = new Date(updated.date);
+      await db.journal.update(id, updates);
       set({
-        entries: get().entries.map(e => e.id === id ? { ...e, ...updated } : e)
+        entries: get().entries.map((e) =>
+          e.id === id ? { ...e, ...updates } : e
+        ),
       });
     } catch (err) {
       set({ error: 'Failed to update journal entry' });
@@ -56,10 +64,10 @@ export const useJournalStore = create<JournalState>((set, get) => ({
 
   deleteEntry: async (id) => {
     try {
-      await api.delete(`/journal/${id}`);
-      set({ entries: get().entries.filter(e => e.id !== id) });
+      await db.journal.delete(id);
+      set({ entries: get().entries.filter((e) => e.id !== id) });
     } catch (err) {
       set({ error: 'Failed to delete journal entry' });
     }
-  }
+  },
 }));

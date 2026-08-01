@@ -100,3 +100,29 @@ export interface Settings {
   startOfWeek: 'saturday' | 'sunday' | 'monday';
   dateFormat: 'jalali' | 'gregorian';
 }
+
+export interface PhysicalActivity {
+  id: string;
+  name: string;
+  durationMinutes: number;
+  calories?: number;
+  avgHeartRate?: number;
+}
+
+export interface WeightEntry {
+  id: string;
+  weight: number;
+  time: string;
+}
+
+export interface DailyMetric {
+  id: string;
+  userId: string;
+  date: string; // YYYY-MM-DD
+  weight?: number; // legacy
+  weightTime?: string; // legacy
+  weights?: WeightEntry[];
+  waterGlasses: number;
+  gratitudes: string[];
+  activities: PhysicalActivity[];
+}

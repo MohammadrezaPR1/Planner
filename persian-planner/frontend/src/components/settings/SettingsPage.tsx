@@ -108,7 +108,7 @@ export default function SettingsPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="در صورت عدم تغییر، خالی بگذارید"
-                  className="w-full bg-bg-primary border border-border-default rounded-xl pr-11 pl-4 py-3 text-text-primary outline-none focus:border-accent-primary transition-colors"
+                  className="w-full bg-bg-primary border border-border-default rounded-xl pr-11 pl-4 py-3 text-xs md:text-sm placeholder:text-[11px] md:placeholder:text-sm text-text-primary outline-none focus:border-accent-primary transition-colors"
                   minLength={6}
                 />
               </div>

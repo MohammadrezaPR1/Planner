@@ -9,7 +9,7 @@ export default function Header() {
           <input
             type="text"
             placeholder="جستجو در همه‌جا (Ctrl+K)..."
-            className="w-full bg-bg-secondary border border-border-subtle rounded-lg py-2 pr-10 pl-4 text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-all placeholder:text-text-muted"
+            className="w-full bg-bg-secondary border border-border-subtle rounded-lg py-2 pr-10 pl-4 text-xs md:text-sm placeholder:text-[11px] md:placeholder:text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-all text-text-primary"
           />
         </div>
       </div>

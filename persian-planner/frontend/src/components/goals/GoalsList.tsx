@@ -1,54 +1,45 @@
 import { useState, useEffect } from 'react';
 import { Target, Plus, Check, Trash2 } from 'lucide-react';
 import clsx from 'clsx';
-
-interface Goal {
-  id: string;
-  title: string;
-  completed: boolean;
-  createdAt: number;
-}
+import { useGoalsStore } from '../../store/goalsStore';
 
 export default function GoalsList() {
-  const [goals, setGoals] = useState<Goal[]>(() => {
-    const saved = localStorage.getItem('persian-planner-goals');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const { goals, loadGoals, addGoal, updateGoal, deleteGoal, isLoading } = useGoalsStore();
   const [newGoalTitle, setNewGoalTitle] = useState('');
 
   useEffect(() => {
-    localStorage.setItem('persian-planner-goals', JSON.stringify(goals));
-  }, [goals]);
+    loadGoals();
+  }, [loadGoals]);
 
-  const addGoal = (e: React.FormEvent) => {
+  const handleAddGoal = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newGoalTitle.trim()) return;
     
-    const newGoal: Goal = {
-      id: Date.now().toString(),
+    await addGoal({
       title: newGoalTitle.trim(),
-      completed: false,
-      createdAt: Date.now(),
-    };
+      category: 'عمومی',
+      targetDate: new Date(new Date().setMonth(new Date().getMonth() + 1)), // Next month by default
+      status: 'active',
+      progress: 0,
+    });
     
-    setGoals([newGoal, ...goals]);
     setNewGoalTitle('');
   };
 
-  const toggleGoal = (id: string) => {
-    setGoals(goals.map(g => g.id === id ? { ...g, completed: !g.completed } : g));
+  const toggleGoal = (id: string, currentStatus: string) => {
+    updateGoal(id, { status: currentStatus === 'completed' ? 'active' : 'completed' });
   };
 
-  const deleteGoal = (id: string) => {
-    setGoals(goals.filter(g => g.id !== id));
+  const handleDeleteGoal = (id: string) => {
+    deleteGoal(id);
   };
 
-  const completedCount = goals.filter(g => g.completed).length;
+  const completedCount = goals.filter(g => g.status === 'completed').length;
   const totalCount = goals.length;
   const progress = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
 
   return (
-    <div className="h-full flex flex-col p-6 animate-in fade-in duration-500 max-w-3xl mx-auto w-full">
+    <div className="h-full flex flex-col p-4 md:p-6 animate-in fade-in duration-500 max-w-3xl mx-auto w-full overflow-x-hidden">
       <div className="flex items-center gap-3 mb-8">
         <div className="p-3 bg-accent-glow rounded-xl">
           <Target className="w-6 h-6 text-accent-primary" />
@@ -77,18 +68,18 @@ export default function GoalsList() {
       </div>
 
       {/* Add New Goal */}
-      <form onSubmit={addGoal} className="flex gap-2 mb-8">
+      <form onSubmit={handleAddGoal} className="flex flex-col sm:flex-row gap-3 mb-8 w-full">
         <input
           type="text"
           value={newGoalTitle}
           onChange={(e) => setNewGoalTitle(e.target.value)}
           placeholder="هدف جدیدی اضافه کنید..."
-          className="flex-1 bg-bg-secondary border border-border-default rounded-xl px-4 py-3 text-text-primary outline-none focus:border-accent-primary transition-colors placeholder:text-text-muted"
+          className="flex-1 bg-bg-secondary border border-border-default rounded-xl px-3 md:px-4 py-3 text-xs md:text-sm placeholder:text-[11px] md:placeholder:text-sm text-text-primary outline-none focus:border-accent-primary transition-colors w-full"
         />
         <button 
           type="submit"
           disabled={!newGoalTitle.trim()}
-          className="bg-accent-primary hover:bg-accent-secondary disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 rounded-xl font-medium transition-colors flex items-center gap-2 shadow-sm"
+          className="bg-accent-primary hover:bg-accent-secondary disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-3 sm:py-0 rounded-xl font-medium transition-colors flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto flex-shrink-0"
         >
           <Plus className="w-5 h-5" />
           <span>افزودن</span>
@@ -97,7 +88,11 @@ export default function GoalsList() {
 
       {/* Goals List */}
       <div className="flex-1 overflow-y-auto pr-2 space-y-3 custom-scrollbar">
-        {goals.length === 0 ? (
+        {isLoading ? (
+          <div className="flex justify-center p-8">
+            <div className="w-8 h-8 border-4 border-accent-primary border-t-transparent rounded-full animate-spin"></div>
+          </div>
+        ) : goals.length === 0 ? (
           <div className="text-center py-12 text-text-muted">
             <Target className="w-12 h-12 mx-auto mb-3 opacity-20" />
             <p>هنوز هدفی اضافه نکرده‌اید.</p>
@@ -108,17 +103,17 @@ export default function GoalsList() {
               key={goal.id} 
               className={clsx(
                 "group flex items-center justify-between p-4 rounded-xl border transition-all duration-300",
-                goal.completed 
+                goal.status === 'completed'
                   ? "bg-bg-secondary/50 border-border-subtle opacity-75" 
                   : "bg-bg-secondary border-border-default hover:border-accent-primary/50 shadow-sm"
               )}
             >
               <div className="flex items-center gap-4 flex-1">
                 <button 
-                  onClick={() => toggleGoal(goal.id)}
+                  onClick={() => toggleGoal(goal.id, goal.status)}
                   className={clsx(
                     "w-6 h-6 rounded-full flex items-center justify-center border transition-colors flex-shrink-0",
-                    goal.completed 
+                    goal.status === 'completed'
                       ? "bg-success border-success text-white" 
                       : "border-text-muted hover:border-success text-transparent"
                   )}
@@ -128,7 +123,7 @@ export default function GoalsList() {
                 
                 <span className={clsx(
                   "font-medium transition-all",
-                  goal.completed && "line-through text-text-muted"
+                  goal.status === 'completed' && "line-through text-text-muted"
                 )}>
                   {goal.title}
                 </span>
@@ -136,7 +131,7 @@ export default function GoalsList() {
               
               <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button 
-                  onClick={() => deleteGoal(goal.id)}
+                  onClick={() => handleDeleteGoal(goal.id)}
                   className="p-2 text-text-muted hover:text-danger hover:bg-danger/10 rounded-lg transition-colors"
                   title="حذف"
                 >

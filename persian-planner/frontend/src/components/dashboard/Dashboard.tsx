@@ -8,6 +8,7 @@ import { format, addDays, subDays } from 'date-fns-jalali';
 import clsx from 'clsx';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
+import Analytics from './Analytics';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -38,7 +39,7 @@ export default function Dashboard() {
   const todayEvents = events.filter(e => isSameDay(e.startDate, selectedDate));
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500">
+    <div className="space-y-6">
       {/* Date Switcher */}
       <div className="flex items-center justify-between bg-bg-primary p-4 rounded-2xl border border-border-subtle shadow-sm">
         <button 
@@ -67,10 +68,10 @@ export default function Dashboard() {
 
       {/* Welcome Section */}
       {isToday && (
-      <section className="bg-gradient-to-r from-accent-primary to-accent-secondary rounded-2xl p-8 text-white shadow-lg relative overflow-hidden">
+      <section className="bg-gradient-to-r from-accent-primary to-accent-secondary rounded-2xl p-6 md:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="relative z-10">
-          <h2 className="text-3xl font-bold mb-2">صبح بخیر، {userName}! ☀️</h2>
-          <p className="text-white/90 text-lg persian-number">شما {todayTasks.length} وظیفه انجام نشده برای امروز دارید.</p>
+          <h2 className="text-xl md:text-3xl font-bold mb-2">صبح بخیر، {userName}! ☀️</h2>
+          <p className="text-white/90 text-sm md:text-lg persian-number">شما {todayTasks.length} وظیفه انجام نشده برای امروز دارید.</p>
         </div>
         <div className="absolute left-0 top-0 w-64 h-full bg-white/10 skew-x-12 translate-x-16 blur-2xl"></div>
         <div className="absolute right-0 bottom-0 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
@@ -201,6 +202,9 @@ export default function Dashboard() {
         </div>
 
       </div>
+
+      {/* Analytics Section */}
+      <Analytics />
     </div>
   );
 }

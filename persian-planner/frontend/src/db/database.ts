@@ -1,5 +1,5 @@
 import Dexie, { Table } from 'dexie';
-import { User, Task, Note, CalendarEvent, Habit, HabitCompletion, JournalEntry, Goal, Settings } from '../types';
+import { User, Task, Note, CalendarEvent, Habit, HabitCompletion, JournalEntry, Goal, Settings, DailyMetric } from '../types';
 
 export class PersianPlannerDB extends Dexie {
   users!: Table<User>;
@@ -11,10 +11,11 @@ export class PersianPlannerDB extends Dexie {
   journal!: Table<JournalEntry>;
   goals!: Table<Goal>;
   settings!: Table<Settings>;
+  dailyMetrics!: Table<DailyMetric>;
 
   constructor() {
     super('PersianPlannerDB');
-    this.version(3).stores({
+    this.version(4).stores({
       users: 'id, email',
       tasks: 'id, userId, status, priority, dueDate, *tags, createdAt, updatedAt, order',
       notes: 'id, userId, *tags, createdAt, updatedAt',
@@ -23,7 +24,8 @@ export class PersianPlannerDB extends Dexie {
       habitCompletions: 'id, userId, habitId, date',
       journal: 'id, userId, date, mood, energy, *tags',
       goals: 'id, userId, status, category, targetDate',
-      settings: 'id, userId'
+      settings: 'id, userId',
+      dailyMetrics: 'id, userId, date'
     });
   }
 }

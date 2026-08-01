@@ -78,12 +78,12 @@ export default function NotesList() {
           </div>
           <div className="relative">
             <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
-            <input 
-              type="text" 
-              placeholder="جستجو..." 
+            <input
+              type="text"
               value={search}
-              onChange={e => setSearch(e.target.value)}
-              className="w-full bg-bg-primary border border-border-subtle rounded-lg py-2 pr-9 pl-3 text-sm focus:outline-none focus:border-accent-primary transition-colors"
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="جستجو..."
+              className="w-full bg-bg-primary border border-border-default rounded-xl px-3 md:px-4 py-3 text-xs md:text-sm placeholder:text-[11px] md:placeholder:text-sm text-text-primary outline-none focus:border-accent-primary transition-colors"
             />
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function NotesList() {
               type="text" 
               value={modalTitle}
               onChange={(e) => setModalTitle(e.target.value)}
-              className="bg-bg-secondary border border-border-subtle rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-accent-primary"
+              className="bg-bg-secondary border border-border-subtle rounded-lg px-3 md:px-4 py-2 text-xs md:text-sm placeholder:text-[11px] md:placeholder:text-sm focus:outline-none focus:border-accent-primary"
               placeholder="مثلا: نکات مهم جلسه امروز..." 
             />
           </div>
